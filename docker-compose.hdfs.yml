@@ -1,0 +1,31 @@
+# HDFS only (NameNode + one DataNode). Host networking so that a Spark driver on the
+# host can reach the DataNode transfer port without hostname remapping.
+services:
+  namenode:
+    image: apache/hadoop:3.4.1
+    container_name: gridwise-namenode
+    network_mode: host
+    user: root
+    command: ["bash", "-c", "if [ ! -d /hadoop/dfs/name/current ]; then hdfs namenode -format -force -nonInteractive; fi; exec hdfs namenode"]
+    env_file: infrastructure/hadoop/hadoop.env
+    volumes:
+      - hdfs-name:/hadoop/dfs/name
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -safemode get | grep -q OFF"]
+      interval: 10s
+      timeout: 10s
+      retries: 18
+  datanode:
+    image: apache/hadoop:3.4.1
+    container_name: gridwise-datanode
+    network_mode: host
+    user: root
+    command: ["hdfs", "datanode"]
+    env_file: infrastructure/hadoop/hadoop.env
+    volumes:
+      - hdfs-data:/hadoop/dfs/data
+    depends_on:
+      - namenode
+volumes:
+  hdfs-name:
+  hdfs-data:

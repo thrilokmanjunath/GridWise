@@ -1,0 +1,107 @@
+[
+ {
+  "page": "A_overview",
+  "ok": true,
+  "seconds": 2.4,
+  "exceptions": [],
+  "errors": [],
+  "info_boxes": [],
+  "console_errors": [],
+  "screenshot": "docs/screenshots/A_overview.png"
+ },
+ {
+  "page": "B_data_explorer",
+  "ok": true,
+  "seconds": 1.9,
+  "exceptions": [],
+  "errors": [],
+  "info_boxes": [
+   "No jobs yet."
+  ],
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "screenshot": "docs/screenshots/B_data_explorer.png"
+ },
+ {
+  "page": "C_processing",
+  "ok": true,
+  "seconds": 2.3,
+  "exceptions": [],
+  "errors": [],
+  "info_boxes": [
+   "Deployment mode: single machine. Spark runs in local mode (driver and executor threads in one JVM); HDFS (when enabled) is a single NameNode + single DataNode. This demonstrates distributed APIs and execution plans, not multi-node scaling."
+  ],
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "screenshot": "docs/screenshots/C_processing.png"
+ },
+ {
+  "page": "D_analytics",
+  "ok": true,
+  "seconds": 1.8,
+  "exceptions": [],
+  "errors": [],
+  "info_boxes": [],
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "screenshot": "docs/screenshots/D_analytics.png"
+ },
+ {
+  "page": "E_forecasting",
+  "ok": true,
+  "seconds": 1.9,
+  "exceptions": [],
+  "errors": [],
+  "info_boxes": [],
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "screenshot": "docs/screenshots/E_forecasting.png"
+ },
+ {
+  "page": "F_anomalies",
+  "ok": true,
+  "seconds": 1.8,
+  "exceptions": [],
+  "errors": [],
+  "info_boxes": [],
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "screenshot": "docs/screenshots/F_anomalies.png"
+ },
+ {
+  "page": "G_optimisation",
+  "ok": true,
+  "seconds": 4.4,
+  "exceptions": [],
+  "errors": [],
+  "info_boxes": [],
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "screenshot": "docs/screenshots/G_optimisation.png"
+ },
+ {
+  "page": "H_reports",
+  "ok": true,
+  "seconds": 1.9,
+  "exceptions": [],
+  "errors": [],
+  "info_boxes": [],
+  "console_errors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "screenshot": "docs/screenshots/H_reports.png"
+ }
+]

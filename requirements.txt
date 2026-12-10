@@ -1,0 +1,19 @@
+# Runtime (each dependency is used; see docs/ARCHITECTURE.md "Dependency justification")
+pyspark==4.1.1            # distributed processing, Spark SQL, Hive catalog
+pandas==3.1.2             # bounded post-Spark frames (per-meter ML tables, API responses)
+numpy==2.5.5
+pyarrow==26.0.1           # Parquet reads in the API, pandas<->Spark transfer
+scikit-learn==1.9.1       # forecasting models, Isolation Forest
+scipy==1.18.1             # HiGHS linear programme for load shifting
+shap==0.54.1              # tree-model explanations
+joblib==1.6.0             # model persistence
+holidays==0.110           # Portuguese public holidays
+fastapi==0.166.0
+uvicorn==0.56.0
+python-multipart==0.0.34  # FastAPI file uploads
+pydantic==2.14.4
+pydantic-settings==2.16.4
+requests==2.34.2          # dashboard -> API, Spark REST metrics
+streamlit==1.68.0
+plotly==7.2.0
+threadpoolctl==3.8.0           # caps sklearn OpenMP threads next to Spark

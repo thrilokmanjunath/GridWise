@@ -1,0 +1,10 @@
+var/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+metastore_db/
+derby.log
+spark-warehouse/
+*.joblib

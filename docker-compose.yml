@@ -1,0 +1,34 @@
+# Full stack: single-node HDFS + API (also launches Spark jobs) + dashboard.
+# Host networking keeps the HDFS DataNode reachable from Spark without hostname remapping
+# (Linux hosts). On macOS/Windows Docker Desktop use local lake mode instead (see README).
+services:
+  namenode:
+    extends: {file: docker-compose.hdfs.yml, service: namenode}
+  datanode:
+    extends: {file: docker-compose.hdfs.yml, service: datanode}
+  api:
+    build: .
+    image: gridwise-app:latest
+    network_mode: host
+    env_file: .env
+    environment:
+      GRIDWISE_API_HOST: 0.0.0.0
+    volumes:
+      - gridwise-var:/app/var
+      - ./var/datasets:/app/var/datasets:ro
+    depends_on:
+      namenode: {condition: service_healthy}
+      datanode: {condition: service_started}
+    deploy:
+      resources:
+        limits: {memory: 8g}
+  dashboard:
+    image: gridwise-app:latest
+    network_mode: host
+    env_file: .env
+    command: ["streamlit", "run", "dashboard/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    depends_on: [api]
+volumes:
+  hdfs-name:
+  hdfs-data:
+  gridwise-var:

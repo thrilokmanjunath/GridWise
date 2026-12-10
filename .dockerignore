@@ -1,0 +1,10 @@
+var/
+.venv/
+**/__pycache__/
+.pytest_cache/
+.env
+*.sqlite3
+spark-warehouse/
+metastore_db/
+derby.log
+docs/screenshots/
