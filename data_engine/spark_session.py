@@ -3,6 +3,7 @@ consistent across pipeline jobs, benchmarks and tests."""
 from __future__ import annotations
 
 import os
+import sys
 import time
 
 from pyspark.sql import SparkSession
@@ -22,9 +23,13 @@ def build_spark(app_name: str = "gridwise", settings: Settings | None = None,
                 extra_conf: dict[str, str] | None = None) -> SparkSession:
     s = settings or get_settings()
     _pin_python_timezone()
+    py_exec = os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
+    driver_py_exec = os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
     builder = (
         SparkSession.builder.appName(app_name)
         .master(s.spark_master)
+        .config("spark.pyspark.python", py_exec)
+        .config("spark.pyspark.driver.python", driver_py_exec)
         .config("spark.driver.memory", s.spark_driver_memory)
         .config("spark.executor.memory", s.spark_executor_memory)
         .config("spark.sql.shuffle.partitions", str(s.spark_shuffle_partitions))
@@ -42,7 +47,12 @@ def build_spark(app_name: str = "gridwise", settings: Settings | None = None,
         .config("spark.driver.extraJavaOptions",
                 f"-Dderby.system.home={s.metastore_dir} -Duser.timezone=UTC")
     )
-    if not s.spark_master.startswith("local"):
+    if s.spark_master.startswith("local"):
+        os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")
+        builder = (builder
+                   .config("spark.driver.bindAddress", "127.0.0.1")
+                   .config("spark.driver.host", "127.0.0.1"))
+    else:
         builder = builder.config("spark.executor.instances", str(s.spark_executor_instances))
     if s.lake_mode == "hdfs":
         # hdfs://host:port/path -> hdfs://host:port
