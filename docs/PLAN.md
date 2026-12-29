@@ -78,7 +78,7 @@ Long-running work (ingestion, Gold builds, benchmarks, training, anomaly detecti
 5. **Optimisation** — greedy and LP load shifting with energy conservation, caps, windows, prohibited periods; cost/emissions only with sourced factors.
 6. **Application** — FastAPI endpoints, Streamlit pages A–H, report exports.
 7. **Verification** — unit, Spark, data-quality, integration, end-to-end tests; correction-pack audit.
-8. **ESE readiness** — architecture/data-flow diagrams, Spark explanation, benchmark and model reports from real runs, screenshots, viva Q&A snippets, team matrix, limitations.
+8. **ESE readiness** — architecture/data-flow diagrams, Spark explanation, benchmark and model reports from real runs, screenshots, viva Q&A snippets, limitations.
 
 ## 5. Hardware and memory considerations
 
@@ -88,18 +88,10 @@ Long-running work (ingestion, Gold builds, benchmarks, training, anomaly detecti
 - Development dataset: a real subset (first 20 meters, full period) for fast tests; benchmark dataset: the full 370-meter file. Each report states which dataset produced it.
 - Partitioning: Silver by `year/month` (48 directories), not by meter (370 × 48 = 17,760 tiny files would be counter-productive).
 
-## 6. Team responsibility matrix (5 members)
+## 6. Module ownership
 
-| Member | Owns (sole writer) | Delivers | Tests owned | Depends on |
-|---|---|---|---|---|
-| M1 Data Platform | `infrastructure/`, `config/`, `data_engine/ingestion`, `bronze`, `lake.py`, `spark_session.py` | HDFS compose, Bronze, manifests | `tests/spark/test_bronze*`, infra smoke | — |
-| M2 Data Engineering | `data_engine/validation`, `silver`, `gold`, `aggregations`, `benchmarks` | Silver/Gold, quality report, benchmarks, partitioning study | `tests/spark`, `tests/data_quality` | M1 lake paths |
-| M3 ML | `forecasting/`, explainability | Feature table, models, evaluation, SHAP | `tests/unit/test_forecast*` | M2 Gold `meter_hourly` contract |
-| M4 Analytics & Optimisation | `anomaly_detection/`, `optimisation/`, `reporting/` | Alerts, simulator, impact calculator, exports | `tests/unit/test_optim*`, `test_anomaly*` | M2 Gold contracts |
-| M5 Application | `backend/`, `dashboard/` | API, job runner, dashboard, screenshots | `tests/integration`, `tests/end_to_end` | All serving-mart contracts |
-
-Shared contracts (changes need a PR reviewed by the owner and one consumer): `data_engine/contracts.py` (Gold table schemas), `backend/schemas/`, `config/settings.py`.
-Git: `main` protected, `develop` integration branch, `feature/<member>-<topic>` branches, PRs need 1 review + green tests; integrate into `develop` at least twice a week from week 1 (end-to-end smoke test on the dev subset is the merge gate).
+All modules were designed, built and tested by Thrilok Manjunath. Module boundaries and the
+lake paths and API schemas that connect them are described in `ARCHITECTURE.md`.
 
 ## 7. Technical risks and mitigations
 

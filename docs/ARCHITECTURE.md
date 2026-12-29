@@ -156,4 +156,4 @@ left `running` by a dead process is marked `failed (orphaned)`.
 | `dashboard` | UI only, talks to API only | API |
 
 The dashboard never imports Spark or reads the lake. It only calls the API, which keeps the
-boundary clear for the team split in `TEAM.md`.
+boundary between the interface and the Spark code clear.
